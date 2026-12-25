@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="I study how plants detect threats and design proteins that could help protect crops from disease.">
+  <meta property="og:title" content="Anish Pravin Jadhav">
+  <meta property="og:description" content="I study how plants detect threats and design proteins that could help protect crops from disease.">
+  <meta name="theme-color" content="#0c0913">
+  <title>Anish Pravin Jadhav</title>
+  <link rel="stylesheet" href="style.css?v=header-spartan">
+  <script src="binder-complex.js" defer></script>
+  <script src="protein-renderer.js" defer></script>
+  <script src="protein.js?v=inline-notes" defer></script>
+  <script src="hero-stars.js" defer></script>
+  <script src="award-wireframe.js?v=still-center" defer></script>
+  <script src="site.js?v=note-controls" defer></script>
+</head>
+<body id="top">
+  <canvas id="ambient-protein" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#notes">Skip to current research</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Anish Pravin Jadhav</a>
+      <nav aria-label="Main navigation">
+        <a href="#notes">Current Research</a>
+        <a href="#communication">Presentations</a>
+        <a class="structure-nav" href="#structure">Structure</a>
+        <a href="#awards">Awards</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title" id="structure">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <div class="hero-sky"></div>
+        <div class="hero-stars">
+          <canvas class="hero-starfield"></canvas>
+          <span class="hero-star" style="--x: 8%; --y: 13%; --drift-x: 11px; --drift-y: -6px; --duration: 22s; --delay: -9s"></span>
+          <span class="hero-star" style="--x: 42%; --y: 9%; --drift-x: -9px; --drift-y: 8px; --duration: 27s; --delay: -13s"></span>
+          <span class="hero-star" style="--x: 90%; --y: 14%; --drift-x: 12px; --drift-y: 5px; --duration: 25s; --delay: -4s"></span>
+          <span class="hero-star" style="--x: 41%; --y: 48%; --drift-x: 9px; --drift-y: 7px; --duration: 20s; --delay: -11s; --flare: 2.5rem"></span>
+          <span class="hero-star" style="--x: 93%; --y: 45%; --drift-x: -10px; --drift-y: -8px; --duration: 31s; --delay: -16s; --flare: 2.4rem"></span>
+          <span class="hero-star" style="--x: 8%; --y: 73%; --drift-x: -7px; --drift-y: -9px; --duration: 24s; --delay: -2s"></span>
+          <span class="hero-star" style="--x: 51%; --y: 79%; --drift-x: 13px; --drift-y: -4px; --duration: 29s; --delay: -15s; --flare: 2.5rem"></span>
+          <span class="hero-star" style="--x: 86%; --y: 72%; --drift-x: -8px; --drift-y: 9px; --duration: 23s; --delay: -8s"></span>
+        </div>
+      </div>
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow desktop-kicker">Research focus</p>
+          <h1 id="hero-title"><span class="mobile-title-prefix">Research focus: </span>Engineering proteins to <em>help plants fight back</em></h1>
+          <p class="intro desktop-affiliation">Woldring Lab at Michigan State University</p>
+          <p class="intro mobile-intro">I study how plants detect threats and design proteins that could help protect crops from disease.</p>
+          <a class="primary-button" href="#notes">Explore current research</a>
+        </div>
+
+        <figure class="specimen" aria-labelledby="structure-name">
+          <div class="specimen-art">
+            <div class="orbital orbital-outer" aria-hidden="true"></div>
+            <div class="orbital orbital-inner" aria-hidden="true"></div>
+            <canvas id="protein" tabindex="0" aria-label="Rotating ribbon model of Binder 98 with a Fusarium oxysporum CAZyme. Drag or use the arrow keys to rotate. On a touch screen, swipe sideways to rotate."></canvas>
+            <div class="structure-callouts" aria-hidden="true" hidden>
+              <svg class="callout-arrow" width="100%" height="100%">
+                <defs>
+                  <marker id="interaction-arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0 0 8 4 0 8Z" />
+                  </marker>
+                </defs>
+                <path id="binder-arrow" class="callout-pointer chain-arrow" marker-end="url(#interaction-arrowhead)" />
+                <path id="target-arrow" class="callout-pointer chain-arrow" marker-end="url(#interaction-arrowhead)" />
+                <path id="interaction-arrow" class="callout-pointer" marker-end="url(#interaction-arrowhead)" />
+              </svg>
+              <span class="structure-label label-binder">Binder</span>
+              <span class="structure-label label-target">Target CAZyme</span>
+              <span class="structure-label label-interaction">Interacting sites</span>
+            </div>
+          </div>
+          <figcaption class="specimen-caption">
+            <div id="structure-name">Binder with <i>F. oxysporum</i> CAZyme</div>
+            <div class="specimen-actions">
+              <button type="button" class="specimen-button motion" id="motion" aria-label="Pause rotation" title="Pause rotation"><span aria-hidden="true"></span></button>
+              <div class="structure-info">
+                <button type="button" class="specimen-button info-button" aria-label="Structure details" aria-expanded="false" aria-controls="structure-details"><span aria-hidden="true">i</span></button>
+                <div id="structure-details" class="structure-details" hidden>
+                  <ul class="structure-legend" aria-label="Structure colors">
+                    <li class="legend-binder">Binder 98</li>
+                    <li class="legend-target">Target CAZyme</li>
+                    <li class="legend-active">Target active-site residues (sticks)</li>
+                    <li class="legend-near">Binder residues near the target site</li>
+                  </ul>
+                  <p>Binder 98 is a good example because several of its residues sit close to the CAZyme’s active site in the predicted complex.</p>
+                </div>
+              </div>
+            </div>
+          </figcaption>
+          <p class="touch-hint">Swipe sideways to rotate</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="journal shell" id="notes" aria-labelledby="notes-title">
+      <div class="research-overview">
+        <header class="research-overview-header">
+          <p>Protein engineering</p>
+          <h2 id="notes-title">Current Research</h2>
+        </header>
+        <div class="post-grid">
+          <article class="post-card highlight-card">
+            <p class="post-meta">01 / The problem</p>
+            <h3><a href="#cazyme-binders" data-post="cazyme-binders">What is the problem, and why does it matter?</a></h3>
+            <img class="highlight-cover" src="highlight-figures/problem.png" alt="" loading="lazy">
+            <p class="highlight-action" aria-hidden="true">Click to expand <span>→</span></p>
+            <template class="post-content">
+              <div class="highlight-panels problem-panels">
+                <section class="highlight-panel">
+                  <h4>1. The crop threat</h4>
+                  <img src="highlight-figures/crop-threat.jpg" alt="Potato plant with a diseased leaf, with tubers visible below the soil.">
+                  <p>Fungal diseases can severely damage potato crops worldwide.</p>
+                </section>
+                <section class="highlight-panel">
+                  <h4>2. Fungal attack</h4>
+                  <img src="highlight-figures/fungal-attack.jpg" alt="Illustration of fungal growth across plant tissue.">
+                  <p>Many fungal pathogens use carbohydrate-active enzymes (CAZymes) during infection.</p>
+                </section>
+                <section class="highlight-panel">
+                  <h4>3. Targeted block</h4>
+                  <img src="highlight-figures/complex-clear.png" alt="Predicted complex of a cyan protein binder and a green CAZyme, with highlights near the active site.">
+                  <p>The project tests whether one engineered protein binder can block CAZyme activity across several fungal pathogens.</p>
+                </section>
+                <section class="highlight-panel">
+                  <h4>4. Sprayable biofungicide</h4>
+                  <img src="highlight-figures/spray-concept.jpg" alt="Concept illustration of a liquid protein spray misting potato leaves.">
+                  <p>If the binder proves effective, a long-term goal is to develop it into a spray that protects potato plants.</p>
+                </section>
+              </div>
+              <p class="highlight-summary">The goal is to find one binder that works against CAZymes from several potato pathogens, then see whether it can protect crops as a spray.</p>
+            </template>
+          </article>
+          <article class="post-card highlight-card">
+            <p class="post-meta">02 / Research objective</p>
+            <h3><a href="#research-objective" data-post="research-objective">What am I trying to achieve?</a></h3>
+            <img class="highlight-cover" src="highlight-figures/objective.png" alt="" loading="lazy">
+            <p class="highlight-action" aria-hidden="true">Click to expand <span>→</span></p>
+            <template class="post-content">
+              <div class="highlight-panels objective-panels">
+                <section class="highlight-panel">
+                  <h4>How close can we get?</h4>
+                  <div class="note-visual note-comparison">
+                    <figure><img src="highlight-figures/complex-clear.png" alt=""><figcaption>Modeled complex</figcaption></figure>
+                    <figure><img src="highlight-figures/active-clear.png" alt=""><figcaption>Active-site region</figcaption></figure>
+                  </div>
+                  <p>Identify binder residues within 5 Å of the CAZyme’s active site in the predicted structure.</p>
+                </section>
+                <section class="highlight-panel">
+                  <h4>Engineering better interactions</h4>
+                  <div class="note-visual note-comparison">
+                    <figure><img src="highlight-figures/active-clear.png" alt=""><figcaption>Predicted interface</figcaption></figure>
+                    <figure>
+                      <svg viewBox="0 0 112 112" aria-hidden="true">
+                        <circle cx="56" cy="56" r="41" fill="#29223c" stroke="#8c77b4" stroke-width="2"/>
+                        <circle cx="56" cy="56" r="29" fill="none" stroke="#ad93d5" stroke-width="2"/>
+                        <circle cx="56" cy="56" r="16" fill="none" stroke="#ad93d5" stroke-width="2"/>
+                        <path d="M56 56L86 26M74 27H85V38" fill="none" stroke="#e5b55f" stroke-width="3" stroke-linecap="round"/>
+                      </svg>
+                      <figcaption>Design goal</figcaption>
+                    </figure>
+                  </div>
+                  <p>Explore whether changes to a binder could improve interactions near the enzyme’s active site.</p>
+                </section>
+                <section class="highlight-panel">
+                  <h4>One binder, multiple targets</h4>
+                  <div class="note-visual note-targets">
+                    <figure><img src="highlight-figures/complex-clear.png" alt=""><figcaption>One binder</figcaption></figure>
+                    <span class="note-arrow" aria-hidden="true">→</span>
+                    <div class="note-labels"><span>Target A</span><span>Target B</span><span>Target C</span></div>
+                  </div>
+                  <p>Identify one binder that could interact favorably with CAZymes from several fungi.</p>
+                </section>
+              </div>
+            </template>
+          </article>
+          <article class="post-card highlight-card">
+            <p class="post-meta">03 / Methodology</p>
+            <h3><a href="#research-methodology" data-post="research-methodology">What specifically am I doing to achieve it?</a></h3>
+            <img class="highlight-cover highlight-workflow" src="highlight-figures/workflow.svg" alt="Target, complex, evaluation, then refinement." width="320" height="228" loading="lazy">
+            <p class="highlight-action" aria-hidden="true">Click to expand <span>→</span></p>
+            <template class="post-content">
+              <div class="highlight-panels method-panels">
+                <section class="highlight-panel">
+                  <h4>Identify targets</h4>
+                  <div class="note-visual note-comparison note-identify">
+                    <figure><img src="highlight-figures/enzyme-clear.png" alt=""><figcaption>Target CAZyme</figcaption></figure>
+                    <figure>
+                      <svg viewBox="0 0 140 100" aria-hidden="true">
+                        <defs><pattern id="sequence-blocks" width="20" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H8V12H0Z" fill="#66a7bb"/><path d="M9 0H14V12H9Z" fill="#ad86ba"/><path d="M15 0H19V12H15Z" fill="#80a85d"/></pattern></defs>
+                        <path d="M10 22H110V34H10ZM30 44H130V56H30ZM10 66H90V78H10Z" fill="url(#sequence-blocks)"/>
+                      </svg>
+                      <figcaption>Sequence comparison</figcaption>
+                    </figure>
+                  </div>
+                  <p>Use published research and sequence comparisons to narrow the list of fungal CAZymes.</p>
+                </section>
+                <section class="highlight-panel">
+                  <h4>Predict interactions</h4>
+                  <img src="highlight-figures/complex-clear.png" alt="A predicted binder–enzyme complex.">
+                  <p>Use AlphaFold 3 to predict how 100 existing binder designs might interact with seven CAZymes.</p>
+                </section>
+                <section class="highlight-panel">
+                  <h4>Analyze &amp; screen</h4>
+                  <div class="note-visual note-comparison">
+                    <figure>
+                      <svg viewBox="0 0 112 112" aria-hidden="true">
+                        <rect x="8" y="8" width="96" height="96" rx="4" fill="#382250" stroke="#665083" stroke-width="2"/>
+                        <path fill="#7668ad" d="M24 8h16v16H24zm16 16h16v16H40zm48 16h16v16H88zM8 56h16v16H8zm24 16h16v16H32z"/>
+                        <path fill="#57a793" d="M8 24h16v16H8zm32 32h16v16H40zm16 16h16v16H56zm16-32h16v16H72z"/>
+                        <path fill="#e3cc57" d="M8 8h16v16H8zm16 16h16v16H24zm16 16h16v16H40zm16 16h16v16H56zm16 16h16v16H72zm16 16h16v16H88z"/>
+                      </svg>
+                      <figcaption>Heat-map schematic</figcaption>
+                    </figure>
+                    <figure><img src="highlight-figures/complex-clear.png" alt=""><figcaption>Structure review</figcaption></figure>
+                  </div>
+                  <p>Compare interface confidence (ipTM), similarity to a reference structure (RMSD), and distance to the active site. Heat maps and PyMOL overlays help shortlist candidates.</p>
+                </section>
+                <section class="highlight-panel">
+                  <h4>Refine designs</h4>
+                  <figure class="refinement-visual">
+                    <img src="highlight-figures/refinement-workflow.svg" width="735" height="447"
+                      alt="RFdiffusion3 schematic. One existing binder branches into three alternative designs. Cyan shows the preserved region and orange shows the redesigned region.">
+                  </figure>
+                  <p>Explore alternative binder designs with RFdiffusion3. Shortlisted candidates can then move to lab testing.</p>
+                </section>
+              </div>
+            </template>
+          </article>
+        </div>
+        <article id="post-reader" aria-labelledby="post-title" hidden>
+          <header class="reader-header">
+            <div>
+              <p class="eyebrow" id="post-category"></p>
+              <h3 id="post-title" tabindex="-1"></h3>
+            </div>
+            <div class="reader-controls" role="group" aria-label="Research note navigation">
+              <button type="button" class="reader-button" id="previous-note"><span aria-hidden="true">←</span> Previous</button>
+              <button type="button" class="reader-button" id="next-note">Next <span aria-hidden="true">→</span></button>
+              <button type="button" class="reader-button reader-close" aria-label="Close note">Close note <span aria-hidden="true">×</span></button>
+            </div>
+          </header>
+          <div class="reader-inner">
+            <div id="post-body"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="communication shell" id="communication" aria-labelledby="communication-title">
+      <div class="research-overview">
+        <header class="research-overview-header">
+          <p>Scientific communication</p>
+          <h2 id="communication-title">What presentations taught me</h2>
+        </header>
+        <div class="communication-layout">
+          <figure class="communication-photo">
+            <div class="communication-photo-frame">
+              <img src="presentation-photo.jpg" width="1440" height="811" loading="lazy" decoding="async"
+                alt="Anish standing beside his Michigan State University research poster on computational protein design.">
+            </div>
+            <figcaption>Presenting my research at a poster session.</figcaption>
+          </figure>
+          <ul class="communication-lessons">
+            <li>
+              <h3>Translating complexity</h3>
+              <p>Turning 100+ AlphaFold predictions into visuals that help people understand the research.</p>
+            </li>
+            <li>
+              <h3>Defending the analysis</h3>
+              <p>Answering technical questions from peers helped me test my assumptions.</p>
+            </li>
+            <li>
+              <h3>Connecting molecules to crops</h3>
+              <p>Showing how protein structures can inform research on crop protection.</p>
+            </li>
+            <li>
+              <h3>Iterating from feedback</h3>
+              <p>Using audience questions and conversations with peers to refine my research ideas.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="conference-presentations shell" id="conference-presentations" aria-labelledby="conference-title">
+      <div class="research-overview">
+        <header class="research-overview-header">
+          <h2 id="conference-title">Conference Presentations</h2>
+        </header>
+        <ol class="conference-timeline" role="list">
+          <li>
+            <div class="conference-event">
+              <time datetime="2025-07">July 2025</time>
+              <h3>Mid-SURE</h3>
+              <p>Mid-Michigan Symposium for Undergraduate Research Experiences</p>
+              <p class="conference-details">East Lansing, MI <span aria-hidden="true">·</span> Poster presentation</p>
+            </div>
+            <span class="conference-logo"><img src="conference-logos/msu.png" alt="Michigan State University"></span>
+          </li>
+          <li>
+            <div class="conference-event">
+              <time datetime="2026-04">April 2026</time>
+              <h3>NCUR 2026</h3>
+              <p>National Conference on Undergraduate Research</p>
+              <p class="conference-details">Richmond, VA <span aria-hidden="true">·</span> Poster presentation</p>
+            </div>
+            <span class="conference-logo"><img src="conference-logos/ncur.png" alt=""></span>
+          </li>
+          <li>
+            <div class="conference-event">
+              <time datetime="2026-04">April 2026</time>
+              <h3>MSU UURAF</h3>
+              <p>University Undergraduate Research and Arts Forum</p>
+              <p class="conference-details">East Lansing, MI <span aria-hidden="true">·</span> Poster presentation</p>
+            </div>
+            <span class="conference-logo"><img src="conference-logos/msu.png" alt="Michigan State University"></span>
+          </li>
+          <li>
+            <div class="conference-event">
+              <time datetime="2026-05">May 2026</time>
+              <h3>GGS Day</h3>
+              <p>Genetics and Genome Sciences Day at MSU</p>
+              <p class="conference-details">East Lansing, MI <span aria-hidden="true">·</span> Poster presentation</p>
+            </div>
+            <span class="conference-logo"><img src="conference-logos/msu.png" alt="Michigan State University"></span>
+          </li>
+          <li>
+            <div class="conference-event">
+              <time datetime="2026-11">November 2026</time>
+              <h3>AIChE Annual Student Conference</h3>
+              <p>American Institute of Chemical Engineers</p>
+              <p class="conference-details">Minneapolis, MN <span aria-hidden="true">·</span> Poster presentation</p>
+            </div>
+            <span class="conference-logo"><img src="conference-logos/aiche.png" alt=""></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="featured-press shell" id="featured-in" aria-labelledby="featured-in-title">
+      <div class="research-overview press-frame">
+        <header class="research-overview-header press-heading">
+          <h2 id="featured-in-title">Featured In</h2>
+          <div class="press-controls" role="group" aria-label="Featured stories" hidden>
+            <button type="button" aria-label="Previous feature" aria-controls="press-slides" data-press-step="-1"><span aria-hidden="true">←</span></button>
+            <span class="press-count" aria-live="polite"></span>
+            <button type="button" aria-label="Next feature" aria-controls="press-slides" data-press-step="1"><span aria-hidden="true">→</span></button>
+          </div>
+        </header>
+        <div class="press-slides" id="press-slides">
+          <article class="press-card is-current">
+            <img class="press-photo" src="uuraf-2026-feature.jpg" width="1200" height="891"
+              alt="Maroon 2026 University Undergraduate Research and Arts Forum shirt with bright yellow lettering."
+              loading="lazy" decoding="async">
+            <div class="press-copy">
+              <div class="press-source">
+                <p><img src="conference-logos/msu.png" width="26" height="26" alt="">MSU College of Engineering</p>
+                <time datetime="2026-05-19">May 19, 2026</time>
+              </div>
+              <h3>Eighteen Spartan Engineers honored at Undergraduate Research Forum</h3>
+              <p>The article recognizes my first-place award at the 2026 University Undergraduate Research and Arts Forum (UURAF).</p>
+              <a class="press-link" href="https://engineering.msu.edu/news/eighteen-spartan-engineers-honored-undergraduate-research-forum" target="_blank" rel="noopener noreferrer">Read article <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="press-card" inert>
+            <img class="press-photo press-poster-photo" src="neighborhood-poster-display.png" width="336" height="208"
+              alt="Anish standing beside his research poster on display in an MSU neighborhood engagement center."
+              loading="lazy" decoding="async">
+            <div class="press-copy">
+              <div class="press-source">
+                <p><img src="conference-logos/msu.png" width="26" height="26" alt="">MSU Office of Undergraduate Research</p>
+                <time datetime="2025-10-15">October 15, 2025</time>
+              </div>
+              <h3>Selected for MSU Neighborhood Poster Initiative</h3>
+              <p>My research poster was one of 30 selected for display in neighborhood engagement centers across campus.</p>
+              <a class="press-link" href="https://urca.msu.edu/showcase" target="_blank" rel="noopener noreferrer">Read more <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="press-card" inert>
+            <div class="press-event-art">
+              <img src="ggs-program-logo.png" width="565" height="571" alt="Genetics and Genome Sciences program logo" loading="lazy" decoding="async">
+              <p><strong>GGS Day 2026</strong><br>Genetics in the Age of AI</p>
+              <p>Michigan State University</p>
+            </div>
+            <div class="press-copy">
+              <div class="press-source">
+                <p><img src="conference-logos/msu.png" width="26" height="26" alt="">MSU Genetics and Genome Sciences</p>
+                <time datetime="2026-05-05">May 5, 2026</time>
+              </div>
+              <h3>GGS Day 2026: Genetics and Genome Sciences Annual Symposium</h3>
+              <p>I received first place for my poster presentation.</p>
+              <a class="press-link" href="https://www.linkedin.com/posts/ggsday2026-genetics-genomesciences-ugcPost-7459630168723312640-dclG/" target="_blank" rel="noopener noreferrer">Read LinkedIn post <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="awards shell" id="awards" aria-labelledby="awards-title">
+      <div class="research-overview award-display">
+        <header class="research-overview-header">
+          <h2 id="awards-title">Awards</h2>
+        </header>
+        <div class="award-layout">
+          <div class="award-art" aria-hidden="true">
+            <div class="award-case">
+              <div class="award-glass">
+                <span class="award-face award-front"></span>
+                <span class="award-face award-back"></span>
+                <span class="award-face award-left"></span>
+                <span class="award-face award-right"></span>
+                <span class="award-face award-top"></span>
+                <span class="award-face award-bottom"></span>
+              </div>
+              <canvas class="award-wireframe" width="366" height="220"></canvas>
+            </div>
+          </div>
+          <div class="award-research">
+            <button type="button" class="award-toggle" aria-expanded="false" aria-controls="research-awards-list">
+              Research Awards
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5"/></svg>
+            </button>
+            <div class="award-photos" id="research-awards-photos">
+              <figure class="award-photo">
+                <img src="research-awards-photo.png" width="622" height="673" alt="Anish standing with his first-place research poster certificate." loading="lazy" decoding="async">
+              </figure>
+              <figure class="award-photo">
+                <img src="research-poster-session.jpg" width="1100" height="825" alt="Anish discussing his research poster with a visitor at a poster session." loading="lazy" decoding="async">
+              </figure>
+            </div>
+            <ul class="award-list" id="research-awards-list" hidden>
+              <li>First place, poster presentation at the 2026 Undergraduate Research and Arts Forum (UURAF)</li>
+              <li>First place, research poster presentation at GGS Day 2026</li>
+              <li>Undergraduate Research Office travel support for conferences (twice)</li>
+              <li>Honors College travel support for research presentations (twice)</li>
+              <li>Honors Research Scholar Fellowship</li>
+              <li>Pathway to Research funding recipient</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer" id="footer">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Anish Pravin Jadhav</a>
+    <div class="footer-links">
+      <a class="footer-icon" href="https://www.linkedin.com/in/anishpravinjadhav/" target="_blank" rel="noopener noreferrer" aria-label="Anish Pravin Jadhav on LinkedIn">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <rect width="24" height="24" rx="2" fill="#0a66c2"/>
+          <path fill="#fff" d="M6 8.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM4.5 9.7h3v9.8h-3zM9.8 9.7h2.9V11h.04c.4-.77 1.4-1.58 2.9-1.58 3.1 0 3.67 2.04 3.67 4.69v5.39h-3.03v-4.78c0-1.14-.02-2.61-1.59-2.61-1.59 0-1.83 1.24-1.83 2.53v4.86H9.8z"/>
+        </svg>
+      </a>
+      <a class="footer-icon" href="mailto:jadhava1@msu.edu" aria-label="Email Anish at jadhava1@msu.edu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+          <path d="m3.5 7 8.5 6 8.5-6"/>
+        </svg>
+      </a>
+      <a class="footer-icon" href="https://woldring.org/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Woldring Lab website">
+        <img src="woldring-lab-logo.png" width="26" height="26" alt="">
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

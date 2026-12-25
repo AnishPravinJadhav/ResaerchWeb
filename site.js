@@ -1,0 +1,260 @@
+(() => {
+  const reader = document.querySelector('#post-reader');
+  const overview = reader.closest('.research-overview');
+  const cards = overview.querySelector('.post-grid');
+  const previous = reader.querySelector('#previous-note');
+  const next = reader.querySelector('#next-note');
+  const title = document.querySelector('#post-title');
+  const category = document.querySelector('#post-category');
+  const body = document.querySelector('#post-body');
+  const postLinks = [...document.querySelectorAll('[data-post]')];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let activePost = -1;
+  let syncing = false;
+  let closing = false;
+
+  function requestedPost() {
+    return postLinks.findIndex(link => link.hash === location.hash);
+  }
+
+  function renderPost(index) {
+    const link = postLinks[index];
+    const post = link.closest('article');
+    title.textContent = link.textContent;
+    category.textContent = post.querySelector('.post-meta').textContent + ' / Research note';
+    const content = post.querySelector('.post-content')?.content ?? post.querySelector('.post-summary');
+    body.replaceChildren(content.cloneNode(true));
+    previous.hidden = index === 0;
+    next.hidden = index === postLinks.length - 1;
+  }
+
+  function play(animations) {
+    if (reducedMotion.matches) return;
+    const effects = animations.map(([element, frames, duration, delay = 0]) => element.animate(frames, {
+      duration,
+      delay,
+      easing: 'cubic-bezier(.22, .75, .29, 1)',
+      fill: 'both',
+    }));
+    const finishEarly = () => {
+      if (reducedMotion.matches) effects.forEach(animation => animation.finish());
+    };
+    reducedMotion.addEventListener('change', finishEarly);
+    return Promise.all(effects.map(animation => animation.finished)).finally(() => {
+      reducedMotion.removeEventListener('change', finishEarly);
+      effects.forEach(animation => animation.cancel());
+    });
+  }
+
+  const resting = { opacity: 1, transform: 'none' };
+
+  function animateOverview(index, opening) {
+    return play(postLinks.map((link, position) => {
+      const card = link.closest('article');
+      const lifted = position === index
+        ? { opacity: .86, transform: 'translateY(-6px) scale(1.02)' }
+        : { opacity: .34, transform: 'scale(.98)' };
+      return [card, opening ? [resting, lifted] : [lifted, resting], opening ? 175 : 255];
+    }));
+  }
+
+  function revealNote(direction) {
+    const header = reader.querySelector('.reader-header');
+    const panels = [...body.querySelectorAll('.highlight-panel')];
+    const offset = direction ? { opacity: 0, transform: `translateX(${direction * 13}px)` } : { opacity: 0, transform: 'translateY(8px)' };
+    return play([
+      [header, [{ opacity: 0 }, resting], 215],
+      ...panels.map((panel, index) => [panel, [offset, resting], 290, 60 + index * 85]),
+    ]);
+  }
+
+  async function syncPost() {
+    if (syncing) return;
+    syncing = true;
+    overview.setAttribute('aria-busy', 'true');
+    try {
+      while (requestedPost() !== activePost) {
+        const index = requestedPost();
+        if (index < 0) {
+          await play([[reader, [resting, { opacity: 0, transform: 'translateY(5px)' }], 170]]);
+          reader.hidden = true;
+          cards.hidden = false;
+          const link = postLinks[activePost];
+          link.setAttribute('aria-expanded', 'false');
+          if (closing || location.hash === '#notes') {
+            link.focus({ preventScroll: true });
+            if (closing) link.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+          }
+          closing = false;
+          if (!location.hash || location.hash === '#notes') await animateOverview(activePost, false);
+        } else if (activePost < 0) {
+          const link = postLinks[index];
+          if (link.getBoundingClientRect().top >= 0 && link.getBoundingClientRect().bottom <= innerHeight) {
+            await animateOverview(index, true);
+          }
+          link.setAttribute('aria-expanded', 'true');
+          renderPost(index);
+          cards.hidden = true;
+          reader.hidden = false;
+          overview.scrollIntoView({ block: 'start', behavior: 'instant' });
+          title.focus({ preventScroll: true });
+          await revealNote(0);
+        } else {
+          const direction = Math.sign(index - activePost);
+          await play([[body, [resting, { opacity: 0, transform: `translateX(${-direction * 10}px)` }], 160]]);
+          postLinks[activePost].setAttribute('aria-expanded', 'false');
+          postLinks[index].setAttribute('aria-expanded', 'true');
+          renderPost(index);
+          overview.scrollIntoView({ block: 'start', behavior: 'instant' });
+          title.focus({ preventScroll: true });
+          await revealNote(direction);
+        }
+        activePost = index;
+      }
+    } finally {
+      overview.removeAttribute('aria-busy');
+      syncing = false;
+    }
+  }
+
+  function closePost() {
+    if (syncing || closing || activePost < 0) return;
+    closing = true;
+    if (history.state?.foldNoteOpened) {
+      history.back();
+    } else {
+      history.replaceState(null, '', '#notes');
+      syncPost();
+    }
+  }
+
+  function movePost(step) {
+    const link = postLinks[activePost + step];
+    if (syncing || closing || !link) return;
+    history.replaceState(history.state, '', link.hash);
+    syncPost();
+  }
+
+  previous.addEventListener('click', () => movePost(-1));
+  next.addEventListener('click', () => movePost(1));
+  for (const link of postLinks) {
+    link.setAttribute('aria-controls', reader.id);
+    link.setAttribute('aria-expanded', 'false');
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      link.focus({ preventScroll: true });
+      history.pushState({ foldNoteOpened: true }, '', link.hash);
+      syncPost();
+    });
+  }
+
+  reader.querySelector('.reader-close').addEventListener('click', closePost);
+  reader.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    event.preventDefault();
+    closePost();
+  });
+
+  window.addEventListener('popstate', syncPost);
+  window.addEventListener('hashchange', syncPost);
+  syncPost();
+})();
+
+(() => {
+  const controls = document.querySelector('.press-controls');
+  const slides = [...document.querySelectorAll('.press-slides .press-card')];
+  const count = controls.querySelector('.press-count');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let sliding = false;
+
+  for (const button of controls.querySelectorAll('[data-press-step]')) {
+    button.addEventListener('click', async () => {
+      if (sliding) return;
+      const step = Number(button.dataset.pressStep);
+      const outgoing = slides[current];
+      current = (current + step + slides.length) % slides.length;
+      const incoming = slides[current];
+      const animate = !reducedMotion.matches;
+      outgoing.classList.toggle('is-leaving', animate);
+      outgoing.classList.remove('is-current');
+      outgoing.inert = true;
+      incoming.classList.add('is-current');
+      incoming.inert = false;
+      count.textContent = `${current + 1} of ${slides.length}`;
+      if (!animate) return;
+
+      sliding = true;
+      const neutral = { transform: 'translateX(0)' };
+      const timing = { duration: 460, easing: 'cubic-bezier(.25, .65, .3, 1)', fill: 'both' };
+      const movement = [
+        outgoing.animate([neutral, { transform: `translateX(${-step * 100}%)` }], timing),
+        incoming.animate([{ transform: `translateX(${step * 100}%)` }, neutral], timing),
+      ];
+      try {
+        await Promise.all(movement.map(animation => animation.finished));
+      } finally {
+        outgoing.classList.remove('is-leaving');
+        for (const animation of movement) animation.cancel();
+        sliding = false;
+      }
+    });
+  }
+  count.textContent = `1 of ${slides.length}`;
+  controls.hidden = false;
+})();
+
+(() => {
+  const control = document.querySelector('.structure-info');
+  const button = control.querySelector('button');
+  const details = document.querySelector('#structure-details');
+  let pinned = false;
+
+  function setOpen(open) {
+    button.setAttribute('aria-expanded', String(open));
+    details.hidden = !open;
+  }
+
+  control.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') setOpen(true);
+  });
+  control.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'touch' && !pinned) setOpen(false);
+  });
+  button.addEventListener('click', () => {
+    pinned = !pinned;
+    setOpen(pinned);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!details.hidden && !control.contains(event.target)) {
+      pinned = false;
+      setOpen(false);
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !details.hidden) {
+      event.preventDefault();
+      pinned = false;
+      setOpen(false);
+      button.focus({ preventScroll: true });
+    }
+  });
+})();
+
+(() => {
+  const button = document.querySelector('.award-toggle');
+  const list = document.getElementById(button.getAttribute('aria-controls'));
+  const photos = document.querySelector('#research-awards-photos');
+
+  for (const [index, award] of Array.from(list.children).entries()) {
+    award.style.setProperty('--award-index', index);
+  }
+
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    list.hidden = expanded;
+    photos.hidden = !expanded;
+  });
+})();
