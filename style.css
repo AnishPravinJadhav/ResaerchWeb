@@ -629,6 +629,39 @@ h1 em { color: #dfb1ee; font-weight: 400; }
   color: #d9cce5;
   font-size: .77rem;
 }
+.conference-event-national {
+  position: relative;
+  padding: clamp(.55rem, .8vw, .75rem);
+  border: 1px solid #d28add;
+  border-radius: .65rem;
+  background: #261b35;
+  box-shadow: 0 0 .65rem #d28add40, inset 0 0 0 1px #f0abef33;
+}
+.conference-national-label {
+  display: inline-block;
+  margin-top: .32rem;
+  padding: .14rem .48rem;
+  border-radius: .65rem;
+  background: #dd9be8;
+  color: #271430;
+  font: 700 .65rem/1.25 system-ui, sans-serif;
+  text-transform: uppercase;
+}
+@media (width > 55rem) {
+  .conference-event-national::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: 1.125rem;
+    background: var(--timeline-line);
+  }
+  .conference-timeline li:nth-child(even) .conference-event-national::before {
+    top: auto;
+    bottom: 100%;
+  }
+}
 @media (width <= 55rem) {
   .conference-timeline {
     grid-template-columns: minmax(0, 1fr);
