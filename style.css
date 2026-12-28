@@ -435,45 +435,34 @@ h1 em { color: #dfb1ee; font-weight: 400; }
 }
 .communication { padding-bottom: clamp(1.3rem, 2.6vw, 2.1rem); }
 .communication-layout {
-  --connection-width: clamp(2.15rem, 5.6vw, 5.25rem);
   display: grid;
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
-  column-gap: calc(var(--connection-width) + 1.35rem);
-  align-items: start;
+  gap: clamp(1.3rem, 3vw, 2.5rem);
   padding: var(--overview-padding);
 }
-.communication-photo { margin: 0; }
-.communication-photo-frame {
-  padding: clamp(.55rem, 1.2vw, .95rem);
-  border: 1px solid #38304b;
-  border-radius: .7rem;
-  background: #1a152a;
+.communication-row {
+  --connection-width: clamp(1.7rem, 4.5vw, 3.6rem);
+  --lesson-inset: 1.3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+  gap: calc(var(--connection-width) + var(--lesson-inset));
+  align-items: center;
 }
-.communication-photo img {
+.communication-photo {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: .4rem;
-}
-.communication-photo figcaption {
-  margin-top: .55rem;
-  color: var(--muted);
-  font-size: .8rem;
+  border: 1px solid #38304b;
+  border-radius: .65rem;
 }
 .communication-lessons {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: stretch;
   display: grid;
-  grid-template-rows: repeat(4, 1fr);
-  gap: .8rem;
+  gap: clamp(.95rem, 2.3vw, 1.6rem);
   margin: 0;
-  padding: .45rem 0 1.55rem;
+  padding: 0;
   list-style: none;
 }
 .communication-lessons li {
   position: relative;
-  align-self: center;
 }
 .communication-lessons li::before,
 .communication-lessons li::after {
@@ -482,13 +471,13 @@ h1 em { color: #dfb1ee; font-weight: 400; }
   top: .68rem;
 }
 .communication-lessons li::before {
-  right: calc(100% + 1.35rem);
+  inset-inline-end: calc(100% + var(--lesson-inset));
   width: var(--connection-width);
   height: 1px;
   background: linear-gradient(90deg, #d5a1de, #8078aa);
 }
 .communication-lessons li::after {
-  right: calc(100% + 1.15rem);
+  inset-inline-end: calc(100% + var(--lesson-inset) - .25rem);
   width: .5rem;
   height: .5rem;
   border-radius: 50%;
@@ -506,18 +495,28 @@ h1 em { color: #dfb1ee; font-weight: 400; }
   font-size: clamp(.86rem, 1.2vw, .98rem);
   line-height: 1.5;
 }
+@media (width > 48rem) {
+  .communication-row-reversed { grid-template-columns: minmax(0, 1fr) minmax(0, 32%); }
+  .communication-row-reversed .communication-photo { grid-column: 2; grid-row: 1; }
+  .communication-row-reversed .communication-lessons { grid-column: 1; grid-row: 1; text-align: right; }
+  .communication-row-reversed .communication-lessons li::before {
+    inset-inline-end: auto;
+    inset-inline-start: calc(100% + var(--lesson-inset));
+    background: linear-gradient(270deg, #d5a1de, #8078aa);
+  }
+  .communication-row-reversed .communication-lessons li::after {
+    inset-inline-end: auto;
+    inset-inline-start: calc(100% + var(--lesson-inset) - .25rem);
+  }
+}
 @media (width <= 48rem) {
-  .communication-layout { grid-template-columns: minmax(0, 1fr); }
+  .communication-row { grid-template-columns: minmax(0, 1fr); gap: .95rem; }
   .communication-lessons {
-    grid-area: 2 / 1;
-    grid-template-rows: none;
-    gap: 1.05rem;
-    margin-top: 1.25rem;
     padding: 0 0 0 1.2rem;
     border-left: 1px solid #6b527b;
   }
   .communication-lessons li::before { display: none; }
-  .communication-lessons li::after { right: auto; left: -1.2rem; translate: -50% -50%; }
+  .communication-lessons li::after { inset-inline-end: auto; inset-inline-start: -1.2rem; translate: -50% -50%; }
 }
 .conference-presentations { padding-bottom: clamp(2rem, 4vw, 3rem); }
 .conference-timeline {
